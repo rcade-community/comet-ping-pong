@@ -1,0 +1,18 @@
+{
+  "$schema": "https://rcade.dev/manifest.schema.json",
+  "name": "comet-ping-pong",
+  "display_name": "Comet Ping Pong",
+  "description": "Pong game where the ball's trajectory is influenced by gravity",
+  "visibility": "public",
+  "authors": [
+    {
+      "display_name": "George Danforth"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "@rcade/input-classic",
+      "version": "1.0.0"
+    }
+  ]
+}
