@@ -5,13 +5,13 @@ import { WIDTH, HEIGHT, PADDLE_WIDTH, PADDLE_HEIGHT, PADDLE_SPEED, PADDLE_X_OFFS
 export function createPaddles(): { p1: PaddleState; p2: PaddleState } {
     return {
         p1: {
-            x: WIDTH - PADDLE_X_OFFSET,
+            x: PADDLE_X_OFFSET - PADDLE_WIDTH,
             y: HEIGHT / 2 - PADDLE_HEIGHT / 2,
             w: PADDLE_WIDTH,
             h: PADDLE_HEIGHT,
         },
         p2: {
-            x: PADDLE_X_OFFSET - PADDLE_WIDTH,
+            x: WIDTH - PADDLE_X_OFFSET,
             y: HEIGHT / 2 - PADDLE_HEIGHT / 2,
             w: PADDLE_WIDTH,
             h: PADDLE_HEIGHT,
@@ -29,8 +29,8 @@ export function updatePaddle(paddle: PaddleState, up: boolean, down: boolean): v
 }
 
 export function updateAI(paddle: PaddleState, ball: BallState): void {
-    // Only predict when ball is moving toward the AI paddle (left side)
-    if (ball.velocity.x >= 0) {
+    // Only predict when ball is moving toward the AI paddle (right side)
+    if (ball.velocity.x <= 0) {
         // Ball moving away — drift toward center
         const centerY = HEIGHT / 2 - PADDLE_HEIGHT / 2;
         if (paddle.y < centerY - PADDLE_SPEED) {
@@ -40,7 +40,7 @@ export function updateAI(paddle: PaddleState, ball: BallState): void {
         }
     } else {
         // Predict where ball will cross the paddle's x
-        const t = (paddle.x + paddle.w - ball.position.x) / ball.velocity.x;
+        const t = (paddle.x - ball.position.x) / ball.velocity.x;
         let targetY = ball.position.y + t * ball.velocity.y;
 
         // Fold y to account for wall bounces

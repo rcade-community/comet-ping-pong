@@ -44,25 +44,25 @@ export function updateBall(
     ball.position.x += ball.velocity.x;
     ball.position.y += ball.velocity.y;
 
-    // Left/right scoring
-    if (ball.position.x < 0) return "p1";
-    if (ball.position.x > WIDTH) return "p2";
+    // Left/right scoring (p1 is left, p2 is right)
+    if (ball.position.x < 0) return "p2";
+    if (ball.position.x > WIDTH) return "p1";
 
     // Top/bottom bounce
     if (ball.position.y < 0 || ball.position.y > HEIGHT) {
         ball.velocity.y *= -1;
     }
 
-    // Paddle collisions
+    // Paddle collisions (p1 is left, p2 is right)
     if (ballHitsPaddle(ball, p1)) {
         ball.velocity.x *= -HIT_BOOST;
         ball.velocity.y *= HIT_BOOST;
-        ball.position.x = p1.x - BALL_RADIUS;
+        ball.position.x = p1.x + p1.w + BALL_RADIUS;
     }
     if (ballHitsPaddle(ball, p2)) {
         ball.velocity.x *= -HIT_BOOST;
         ball.velocity.y *= HIT_BOOST;
-        ball.position.x = p2.x + p2.w + BALL_RADIUS;
+        ball.position.x = p2.x - BALL_RADIUS;
     }
 
     return null;

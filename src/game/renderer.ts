@@ -7,7 +7,7 @@ export function drawScore(p: p5, score: Score): void {
     p.noStroke();
     p.textAlign(p.CENTER, p.BOTTOM);
     p.textSize(10);
-    p.text(`${score.p2}  —  ${score.p1}`, WIDTH / 2, HEIGHT - 12);
+    p.text(`${score.p1}  —  ${score.p2}`, WIDTH / 2, HEIGHT - 12);
 }
 
 export function drawDate(p: p5, date: Date): void {
