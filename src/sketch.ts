@@ -1,69 +1,32 @@
 import p5 from "p5";
-import { PLAYER_1, SYSTEM } from "@rcade/plugin-input-classic";
+import { flushInput } from "./input";
+import { SceneManager } from "./scenes/SceneManager";
+import { MainMenu } from "./scenes/MainMenu";
+import { Game } from "./scenes/Game";
+import { Pause } from "./scenes/Pause";
+import { GameOver } from "./scenes/GameOver";
 
-// Rcade game dimensions
 const WIDTH = 336;
 const HEIGHT = 262;
 
 const sketch = (p: p5) => {
-    let x: number;
-    let y: number;
-    const speed = 4;
-    const ballSize = 20;
-    let gameStarted = false;
+    const manager = new SceneManager();
 
     p.setup = () => {
         p.createCanvas(WIDTH, HEIGHT);
-        x = WIDTH / 2;
-        y = HEIGHT / 2;
+
+        manager.register("menu", new MainMenu(manager));
+        manager.register("game", new Game(manager));
+        manager.register("pause", new Pause(manager));
+        manager.register("gameover", new GameOver(manager));
+
+        manager.switchTo("menu");
     };
 
     p.draw = () => {
-        p.background(26, 26, 46);
-
-        if (!gameStarted) {
-            // Show start screen
-            p.fill(255);
-            p.textSize(18);
-            p.textAlign(p.CENTER, p.CENTER);
-            p.text("Press 1P START", WIDTH / 2, HEIGHT / 2);
-            p.textSize(12);
-            p.text("Use D-PAD to move", WIDTH / 2, HEIGHT / 2 + 30);
-
-            if (SYSTEM.ONE_PLAYER) {
-                gameStarted = true;
-            }
-            return;
-        }
-
-        // Handle input from arcade controls
-        if (PLAYER_1.DPAD.up) {
-            y -= speed;
-        }
-        if (PLAYER_1.DPAD.down) {
-            y += speed;
-        }
-        if (PLAYER_1.DPAD.left) {
-            x -= speed;
-        }
-        if (PLAYER_1.DPAD.right) {
-            x += speed;
-        }
-
-        // Keep ball in bounds
-        x = p.constrain(x, ballSize / 2, WIDTH - ballSize / 2);
-        y = p.constrain(y, ballSize / 2, HEIGHT - ballSize / 2);
-
-        // Draw ball (change color when A is pressed)
-        if (PLAYER_1.A) {
-            p.fill(255, 100, 100);
-        } else if (PLAYER_1.B) {
-            p.fill(100, 255, 100);
-        } else {
-            p.fill(100, 200, 255);
-        }
-        p.noStroke();
-        p.ellipse(x, y, ballSize, ballSize);
+        manager.update(p);
+        manager.draw(p);
+        flushInput();
     };
 };
 
